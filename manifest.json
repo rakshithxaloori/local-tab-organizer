@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Local Tab Organizer",
+  "version": "0.1.0",
+  "description": "Merge Chrome windows within one profile and organize tabs with a local Ollama model.",
+  "permissions": ["tabs", "tabGroups", "storage"],
+  "host_permissions": [
+    "http://127.0.0.1:11434/*",
+    "http://localhost:11434/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Organize tabs",
+    "default_popup": "popup.html"
+  }
+}

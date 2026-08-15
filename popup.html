@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Tab Organizer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL · PRIVATE · REVIEW FIRST</p>
+        <h1>Tab Organizer</h1>
+      </div>
+      <span id="connection" class="status">Checking Ollama…</span>
+    </header>
+
+    <main>
+      <section class="settings card">
+        <label>Ollama endpoint<input id="endpoint" value="http://127.0.0.1:11434" spellcheck="false"></label>
+        <label>Model<select id="model"><option>Loading models…</option></select></label>
+        <label class="small">Maximum groups<input id="maxGroups" type="number" min="2" max="20" value="10"></label>
+        <label class="wide">Optional guidance<input id="guidance" placeholder="e.g. Keep fundraising and climate research separate"></label>
+      </section>
+
+      <section id="summary" class="summary card hidden"></section>
+      <section id="empty" class="empty card">
+        <div class="orb">◎</div>
+        <h2>Ready to make sense of your tabs</h2>
+        <p>Ollama will receive tab titles and URLs locally. Nothing moves until you review and apply the plan.</p>
+      </section>
+      <section id="groups" class="groups hidden"></section>
+      <p id="error" class="error hidden"></p>
+    </main>
+
+    <footer>
+      <button id="undo" class="secondary hidden">Undo last apply</button>
+      <button id="classify" class="primary">Analyze with Ollama</button>
+      <button id="apply" class="primary hidden">Merge & apply groups</button>
+    </footer>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
